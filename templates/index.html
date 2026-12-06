@@ -2,28 +2,113 @@
 
 {% block content %}
 <section class="hero">
-    <h1>Разберитесь в документе простыми словами</h1>
-    <p>Загрузите документ или вставьте текст, чтобы получить понятное объяснение его содержания.</p>
+    <div class="temple">
+        <div class="column" aria-hidden="true"><span class="flame"></span></div>
+        <div class="temple-body">
+            <div class="pediment" aria-hidden="true"></div>
+            <div class="entablature" aria-hidden="true"></div>
+            <div class="hero-text">
+                <h1>Что скрывает ваш договор?</h1>
+                <p>Загрузите документ или вставьте текст — Pacta вытащит на свет ваши обязанности, штрафы и скрытые ловушки, пока вы не поставили подпись.</p>
+            </div>
+            <div class="stylobate" aria-hidden="true"></div>
+            <div class="stylobate" aria-hidden="true"></div>
+        </div>
+        <div class="column" aria-hidden="true"><span class="flame"></span></div>
+    </div>
 </section>
 
-{% if error %}
-<div class="alert">{{ error }}</div>
-{% endif %}
+<div class="narrow">
+    {% if error %}
+    <div class="alert" role="alert">{{ error }}</div>
+    {% endif %}
 
-<form class="card" action="/analyze" method="POST" enctype="multipart/form-data">
-    <label class="dropzone" for="document">
-        <span class="dropzone-title">Выберите файл с документом</span>
-        <span class="dropzone-hint">PDF, JPG, PNG — до 10 МБ</span>
-        <input type="file" id="document" name="document" accept=".pdf,.jpg,.jpeg,.png">
-    </label>
+    <form class="card" action="/analyze" method="POST" enctype="multipart/form-data">
+        <label class="dropzone" for="document">
+            <span class="dropzone-icon" aria-hidden="true">📜</span>
+            <span class="dropzone-title">Выберите файл с документом</span>
+            <span class="dropzone-hint">PDF, JPG, PNG — до 10 МБ</span>
+            <input type="file" id="document" name="document" accept=".pdf,.jpg,.jpeg,.png">
+        </label>
 
-    <div class="divider">или вставьте текст</div>
+        <div class="divider">или вставьте текст</div>
 
-    <textarea name="text" rows="8" placeholder="Вставьте сюда текст договора или другого документа..."></textarea>
+        <textarea name="text" rows="8" placeholder="Вставьте сюда текст договора или другого документа..."></textarea>
 
-    <button type="submit" class="btn" id="submit-btn">Разобрать документ с ИИ</button>
-    <p id="loading" role="status" hidden>Анализирую документ...</p>
-</form>
+        <button type="submit" class="btn" id="submit-btn">Разобрать документ с ИИ</button>
+        <p id="loading" role="status" hidden>Идет анализ документа...</p>
+    </form>
+</div>
+
+<section class="section" id="how">
+    <h2 class="section-title">Как это работает</h2>
+    <div class="ornament" aria-hidden="true"></div>
+    <p class="section-lead">Три шага — и мелкий шрифт перестаёт быть тайной.</p>
+    <div class="cards">
+        <article class="tile">
+            <div class="tile-letter" aria-hidden="true">α</div>
+            <h3>Принесите документ</h3>
+            <p>Отправьте PDF, фото или скан. Если у документа нет текстового слоя, Pacta распознает текст сама.</p>
+        </article>
+        <article class="tile">
+            <div class="tile-letter" aria-hidden="true">β</div>
+            <h3>ИИ прочитает его</h3>
+            <p>Модель разберёт пункты договора и перескажет их обычным языком, без юридических терминов.</p>
+        </article>
+        <article class="tile">
+            <div class="tile-letter" aria-hidden="true">γ</div>
+            <h3>Узнайте правду</h3>
+            <p>Краткое содержание, ваши обязанности, риски по уровням и список шагов, что делать дальше.</p>
+        </article>
+    </div>
+</section>
+
+<section class="section" id="features">
+    <h2 class="section-title">Что будет раскрыто</h2>
+    <div class="ornament" aria-hidden="true"></div>
+    <div class="feature-grid">
+        <article class="feature feature-plain">
+            <h3>⚖ О чём договор</h3>
+            <p>Суть в 2–4 предложениях: кто стороны и что они между собой решили.</p>
+        </article>
+        <article class="feature feature-duty">
+            <h3>⛓ Ваши обязанности</h3>
+            <p>Что нужно сделать или оплатить, кто это должен сделать и в какой срок.</p>
+        </article>
+        <article class="feature feature-risk">
+            <h3>☠ Риски и подводные камни</h3>
+            <p>Штрафы, автопродление, скрытые платежи, односторонний отказ — с отметкой уровня: высокий, средний или низкий.</p>
+        </article>
+        <article class="feature">
+            <h3>🗝 Следующие шаги</h3>
+            <p>Что уточнить, о чём договориться и когда стоит показать документ юристу.</p>
+        </article>
+    </div>
+</section>
+
+<section class="section" id="traps">
+    <h2 class="section-title">Ловушки, которые мы ищем</h2>
+    <div class="ornament" aria-hidden="true"></div>
+    <div class="chips">
+        <span class="chip chip-hot">Штрафы и неустойки</span>
+        <span class="chip chip-hot">Автоматическое продление</span>
+        <span class="chip">Односторонний отказ</span>
+        <span class="chip">Изменение условий</span>
+        <span class="chip chip-hot">Скрытые платежи</span>
+        <span class="chip">Большая ответственность</span>
+        <span class="chip">Невыгодная подсудность</span>
+        <span class="chip">Сложное расторжение</span>
+    </div>
+</section>
+
+<section class="section" id="about">
+    <div class="about">
+        <h2>О сервисе Pacta</h2>
+        <p>«Pacta» — от латинского <em>pacta sunt servanda</em>: «договоры должны соблюдаться». Но чтобы соблюдать договор, нужно сначала его понять.</p>
+        <p>Pacta — учебный проект: он помогает человеку без юридического образования увидеть главное в документе до подписания. Это подсказка, а не юридическое заключение.</p>
+        <p>Не подписывайте вслепую.</p>
+    </div>
+</section>
 
 <script>
     const button = document.getElementById("submit-btn");
