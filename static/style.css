@@ -81,6 +81,7 @@ textarea:focus { outline: 2px solid #93a3d9; border-color: transparent; }
     text-decoration: none;
 }
 .btn:hover { background: #1d4ed8; }
+.btn:disabled { opacity: 0.6; cursor: wait; }
 .btn-secondary { background: #e5e7eb; color: #1f2937; }
 .btn-secondary:hover { background: #d1d5db; }
 

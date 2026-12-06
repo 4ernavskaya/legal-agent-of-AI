@@ -21,6 +21,20 @@
 
     <textarea name="text" rows="8" placeholder="Вставьте сюда текст договора или другого документа..."></textarea>
 
-    <button type="submit" class="btn">Разобрать документ с ИИ</button>
+    <button type="submit" class="btn" id="submit-btn">Разобрать документ с ИИ</button>
+    <p id="loading" role="status" hidden>Анализирую документ...</p>
 </form>
+
+<script>
+    const button = document.getElementById("submit-btn");
+    const loading = document.getElementById("loading");
+
+    function setLoading(isLoading) {
+        button.disabled = isLoading;
+        loading.hidden = !isLoading;
+    }
+
+    button.form.addEventListener("submit", () => setLoading(true));
+    window.addEventListener("pageshow", () => setLoading(false));
+</script>
 {% endblock %}

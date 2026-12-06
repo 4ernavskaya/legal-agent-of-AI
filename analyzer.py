@@ -1,12 +1,15 @@
 import json
 import os
 import re
+from pathlib import Path
 
 from dotenv import load_dotenv
 from gigachat import GigaChat
 from gigachat.exceptions import GigaChatException
 
-load_dotenv()
+ENV_PATH = Path(__file__).resolve().parent / ".env"
+# utf-8-sig убирает невидимую метку BOM, которую может добавить редактор
+load_dotenv(ENV_PATH, encoding="utf-8-sig")
 
 MODEL = "GigaChat-3-Ultra"
 SCOPE = "GIGACHAT_API_PERS"
@@ -39,10 +42,22 @@ INSTRUCTIONS = """Ты помощник, который объясняет до�
 """
 
 
+def _missing_key_message():
+    """Объясняет, почему не получен ключ. Значения из .env не выводятся."""
+    if not ENV_PATH.is_file():
+        reason = f"Файл не найден: {ENV_PATH} (проверьте, не называется ли он .env.txt)."
+    else:
+        reason = (
+            "Файл .env есть, но ключ не получен. Проверьте строку GIGACHAT_CREDENTIALS=... "
+            "и нет ли в системе пустой переменной с тем же именем."
+        )
+    return f"Не найден ключ GigaChat. {reason} После исправления перезапустите сайт."
+
+
 def ask_model(prompt):
     credentials = os.getenv("GIGACHAT_CREDENTIALS")
     if not credentials:
-        raise ValueError("Не найден ключ GigaChat. Проверьте файл .env в корне проекта.")
+        raise ValueError(_missing_key_message())
 
     try:
         with GigaChat(
